@@ -39,6 +39,12 @@ Le plateau se recalcule automatiquement lors d'un redimensionnement ou d'un
 changement d'orientation. Les commandes tactiles s'activent sur les écrans
 tactiles, en paysage, ou dans les fenêtres étroites (≤ 700px).
 
+## Mode démo
+
+Si aucune action pendant 10 s (écran d'accueil ou après un Game Over), le jeu
+passe en mode démo : un bot joue automatiquement en boucle. Un toucher ou une
+touche clavier interrompt la démo et relance directement une partie jouable.
+
 ## Contrôles clavier
 
 - Flèches gauche/droite : déplacer la pièce

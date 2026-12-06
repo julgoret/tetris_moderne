@@ -21,6 +21,21 @@
   <script src="js/jquery-1.11.1.min.js"></script>
   <script src="js/blockrain.jquery.min.js"></script>
   <script>
+    var DEMO_DELAY = 10000;
+    var demoRunning = false;
+    var idleTimer = null;
+
+    function startDemo() {
+      if (demoRunning) { return; }
+      demoRunning = true;
+      $game.blockrain('autoplay', true);
+    }
+
+    function armDemoTimer() {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(startDemo, DEMO_DELAY);
+    }
+
     var $game = $('#tetris-moderne').blockrain({
       speed: 20,
       theme: 'custom',
@@ -28,7 +43,19 @@
       playButtonText: 'GO',
       gameOverText: 'Game Over',
       restartButtonText: 'Essaie encore',
-      scoreText: 'Score'
+      scoreText: 'Score',
+      onStart: function () { clearTimeout(idleTimer); },
+      onRestart: function () { clearTimeout(idleTimer); },
+      onGameOver: function () { armDemoTimer(); }
+    });
+
+    armDemoTimer();
+
+    $(document).on('touchstart keydown', function () {
+      if (!demoRunning) { return; }
+      demoRunning = false;
+      $game.blockrain('autoplay', false);
+      $game.blockrain('restart');
     });
 
     function isTouchDevice() {
