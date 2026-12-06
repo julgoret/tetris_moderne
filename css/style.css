@@ -57,16 +57,16 @@ html, body {
 /* Portrait (téléphone) : barre de boutons en bas du plateau */
 @media (orientation: portrait) {
   .blockrain-touch-left {
-    left: 8px !important;
-    bottom: 8px !important;
+    left: 0 !important;
+    bottom: 0 !important;
   }
   .blockrain-touch-left::after {
     content: "◀";
   }
 
   .blockrain-touch-right {
-    right: 8px !important;
-    bottom: 8px !important;
+    right: 0 !important;
+    bottom: 0 !important;
   }
   .blockrain-touch-right::after {
     content: "▶";
@@ -75,23 +75,23 @@ html, body {
   .blockrain-touch-drop {
     left: 50% !important;
     margin-left: -28px !important;
-    bottom: 8px !important;
+    bottom: 0 !important;
   }
   .blockrain-touch-drop::after {
     content: "▼";
   }
 
   .blockrain-touch-rotate-left {
-    left: 8px !important;
-    bottom: 72px !important;
+    left: 0 !important;
+    bottom: 60px !important;
   }
   .blockrain-touch-rotate-left::after {
     content: "⟲";
   }
 
   .blockrain-touch-rotate-right {
-    right: 8px !important;
-    bottom: 72px !important;
+    right: 0 !important;
+    bottom: 60px !important;
   }
   .blockrain-touch-rotate-right::after {
     content: "⟳";
@@ -192,6 +192,6 @@ html, body {
 
   .blockrain-touch-rotate-left,
   .blockrain-touch-rotate-right {
-    bottom: 64px !important;
+    bottom: 54px !important;
   }
 }
