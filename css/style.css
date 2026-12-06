@@ -43,8 +43,10 @@ html, body {
   color: #cccccc;
 }
 
-/* Commandes tactiles : boutons semi-transparents */
+/* Commandes tactiles : fixees a 5px des bords de l'ecran */
 .blockrain-touch {
+  position: fixed;
+  z-index: 20;
   width: 56px;
   height: 56px;
   line-height: 56px;
@@ -55,71 +57,61 @@ html, body {
   text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
 }
 
-/* Flèches de déplacement : rouge 50 % */
-.blockrain-touch-left,
-.blockrain-touch-right {
+/* Fleches de deplacement : rouge 50 %, coins bas gauche/droite */
+.blockrain-touch-left {
+  left: 5px;
+  bottom: 5px;
   background: rgba(255, 0, 0, 0.5);
   border-color: rgba(255, 0, 0, 0.8);
 }
+.blockrain-touch-left::after {
+  content: "◀";
+}
 
-/* Rotations : bleu 50 % */
-.blockrain-touch-rotate-left,
-.blockrain-touch-rotate-right {
+.blockrain-touch-right {
+  right: 5px;
+  bottom: 5px;
+  background: rgba(255, 0, 0, 0.5);
+  border-color: rgba(255, 0, 0, 0.8);
+}
+.blockrain-touch-right::after {
+  content: "▶";
+}
+
+/* Rotations : bleu 50 %, au-dessus des fleches */
+.blockrain-touch-rotate-left {
+  left: 5px;
+  bottom: 69px;
   background: rgba(0, 102, 255, 0.5);
   border-color: rgba(0, 102, 255, 0.8);
 }
+.blockrain-touch-rotate-left::after {
+  content: "⟲";
+}
 
-/* Descente : jaune 50 % */
+.blockrain-touch-rotate-right {
+  right: 5px;
+  bottom: 69px;
+  background: rgba(0, 102, 255, 0.5);
+  border-color: rgba(0, 102, 255, 0.8);
+}
+.blockrain-touch-rotate-right::after {
+  content: "⟳";
+}
+
+/* Descente : jaune 50 %, centre du bord bas */
 .blockrain-touch-drop {
+  left: 50%;
+  margin-left: -28px;
+  bottom: 5px;
   background: rgba(255, 213, 0, 0.5);
   border-color: rgba(255, 213, 0, 0.8);
 }
-
-/* Portrait (téléphone) : barre de boutons en bas du plateau */
-@media (orientation: portrait) {
-  .blockrain-touch-left {
-    left: 0 !important;
-    bottom: 0 !important;
-  }
-  .blockrain-touch-left::after {
-    content: "◀";
-  }
-
-  .blockrain-touch-right {
-    right: 0 !important;
-    bottom: 0 !important;
-  }
-  .blockrain-touch-right::after {
-    content: "▶";
-  }
-
-  .blockrain-touch-drop {
-    left: 50% !important;
-    margin-left: -28px !important;
-    bottom: 0 !important;
-  }
-  .blockrain-touch-drop::after {
-    content: "▼";
-  }
-
-  .blockrain-touch-rotate-left {
-    left: 0 !important;
-    bottom: 60px !important;
-  }
-  .blockrain-touch-rotate-left::after {
-    content: "⟲";
-  }
-
-  .blockrain-touch-rotate-right {
-    right: 0 !important;
-    bottom: 60px !important;
-  }
-  .blockrain-touch-rotate-right::after {
-    content: "⟳";
-  }
+.blockrain-touch-drop::after {
+  content: "▼";
 }
 
-/* Paysage (borne tactile 5/4, tablette paysage) : plateau haut, boutons sur les côtés */
+/* Paysage (borne tactile 5/4) : plateau haut, boutons plus gros */
 @media (orientation: landscape) {
   .page {
     display: flex;
@@ -153,45 +145,13 @@ html, body {
     font-size: 28px;
   }
 
-  .blockrain-touch-left {
-    left: -92px !important;
-    bottom: 100px !important;
-  }
-  .blockrain-touch-left::after {
-    content: "◀";
-  }
-
-  .blockrain-touch-right {
-    right: -92px !important;
-    bottom: 100px !important;
-  }
-  .blockrain-touch-right::after {
-    content: "▶";
-  }
-
-  .blockrain-touch-rotate-left {
-    left: -92px !important;
-    bottom: 184px !important;
-  }
-  .blockrain-touch-rotate-left::after {
-    content: "⟲";
-  }
-
+  .blockrain-touch-rotate-left,
   .blockrain-touch-rotate-right {
-    right: -92px !important;
-    bottom: 184px !important;
-  }
-  .blockrain-touch-rotate-right::after {
-    content: "⟳";
+    bottom: 85px;
   }
 
   .blockrain-touch-drop {
-    left: 50% !important;
-    margin-left: -36px !important;
-    bottom: -92px !important;
-  }
-  .blockrain-touch-drop::after {
-    content: "▼";
+    margin-left: -36px;
   }
 }
 
@@ -207,12 +167,12 @@ html, body {
     font-size: 20px;
   }
 
-  .blockrain-touch-drop {
-    margin-left: -25px !important;
-  }
-
   .blockrain-touch-rotate-left,
   .blockrain-touch-rotate-right {
-    bottom: 54px !important;
+    bottom: 61px;
+  }
+
+  .blockrain-touch-drop {
+    margin-left: -25px;
   }
 }
