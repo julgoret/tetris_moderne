@@ -42,7 +42,7 @@ html, body {
   color: #cccccc;
 }
 
-/* Commandes tactiles : barre de boutons superposée en bas du plateau */
+/* Commandes tactiles : boutons semi-transparents */
 .blockrain-touch {
   width: 56px;
   height: 56px;
@@ -53,48 +53,127 @@ html, body {
   touch-action: none;
 }
 
-.blockrain-touch-left {
-  left: 8px !important;
-  bottom: 8px !important;
-}
-.blockrain-touch-left::after {
-  content: "◀";
+/* Portrait (téléphone) : barre de boutons en bas du plateau */
+@media (orientation: portrait) {
+  .blockrain-touch-left {
+    left: 8px !important;
+    bottom: 8px !important;
+  }
+  .blockrain-touch-left::after {
+    content: "◀";
+  }
+
+  .blockrain-touch-right {
+    right: 8px !important;
+    bottom: 8px !important;
+  }
+  .blockrain-touch-right::after {
+    content: "▶";
+  }
+
+  .blockrain-touch-drop {
+    left: 50% !important;
+    margin-left: -28px !important;
+    bottom: 8px !important;
+  }
+  .blockrain-touch-drop::after {
+    content: "▼";
+  }
+
+  .blockrain-touch-rotate-left {
+    left: 8px !important;
+    bottom: 72px !important;
+  }
+  .blockrain-touch-rotate-left::after {
+    content: "⟲";
+  }
+
+  .blockrain-touch-rotate-right {
+    right: 8px !important;
+    bottom: 72px !important;
+  }
+  .blockrain-touch-rotate-right::after {
+    content: "⟳";
+  }
 }
 
-.blockrain-touch-right {
-  right: 8px !important;
-  bottom: 8px !important;
-}
-.blockrain-touch-right::after {
-  content: "▶";
+/* Paysage (borne tactile 5/4, tablette paysage) : plateau haut, boutons sur les côtés */
+@media (orientation: landscape) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0.5em;
+  }
+
+  .page h1 {
+    font-size: 1.4em;
+    margin-bottom: 0.5em;
+  }
+
+  .game {
+    width: auto;
+    height: min(82vh, 900px);
+    height: min(82dvh, 900px);
+  }
+
+  .credit {
+    margin-top: 0.8em;
+  }
+
+  .blockrain-touch {
+    width: 72px;
+    height: 72px;
+    line-height: 72px;
+    font-size: 28px;
+  }
+
+  .blockrain-touch-left {
+    left: -92px !important;
+    bottom: 100px !important;
+  }
+  .blockrain-touch-left::after {
+    content: "◀";
+  }
+
+  .blockrain-touch-right {
+    right: -92px !important;
+    bottom: 100px !important;
+  }
+  .blockrain-touch-right::after {
+    content: "▶";
+  }
+
+  .blockrain-touch-rotate-left {
+    left: -92px !important;
+    bottom: 184px !important;
+  }
+  .blockrain-touch-rotate-left::after {
+    content: "⟲";
+  }
+
+  .blockrain-touch-rotate-right {
+    right: -92px !important;
+    bottom: 184px !important;
+  }
+  .blockrain-touch-rotate-right::after {
+    content: "⟳";
+  }
+
+  .blockrain-touch-drop {
+    left: 50% !important;
+    margin-left: -36px !important;
+    bottom: -92px !important;
+  }
+  .blockrain-touch-drop::after {
+    content: "▼";
+  }
 }
 
-.blockrain-touch-drop {
-  left: 50% !important;
-  margin-left: -28px !important;
-  bottom: 8px !important;
-}
-.blockrain-touch-drop::after {
-  content: "▼";
-}
-
-.blockrain-touch-rotate-left {
-  left: 8px !important;
-  bottom: 72px !important;
-}
-.blockrain-touch-rotate-left::after {
-  content: "⟲";
-}
-
-.blockrain-touch-rotate-right {
-  right: 8px !important;
-  bottom: 72px !important;
-}
-.blockrain-touch-rotate-right::after {
-  content: "⟳";
-}
-
-@media (max-width: 400px) {
+@media (max-width: 400px) and (orientation: portrait) {
   .page h1 {
     font-size: 1.3em;
   }

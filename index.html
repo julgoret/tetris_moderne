@@ -34,6 +34,7 @@
     function isTouchDevice() {
       return ('ontouchstart' in window) ||
              (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+             (window.matchMedia && window.matchMedia('(orientation: landscape)').matches) ||
              window.innerWidth <= 700;
     }
 

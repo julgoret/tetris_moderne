@@ -28,16 +28,16 @@ puis ouvrir http://localhost:8000/
 
 ## Responsive & tactile
 
-Le plateau s'adapte à la taille de l'écran (téléphone, tablette, desktop) et se
-recalcule automatiquement lors d'un redimensionnement ou d'un changement
-d'orientation.
+Le jeu cible deux formats principaux :
 
-Sur les écrans tactiles (ou les fenêtres étroites), des boutons de commande
-apparaissent en bas du plateau :
+- **Téléphone (portrait)** : plateau pleine largeur, boutons ◀ ▶ ▼ ⟲ ⟳ en barre
+  en bas du plateau.
+- **Borne tactile 5/4 (paysage)** : plateau haut (10×20 conservé), boutons
+  latéraux ◀ ▶ ⟲ ⟳ et ▼ sous le plateau.
 
-- ◀ ▶ : déplacer la pièce
-- ⟲ ⟳ : tourner la pièce
-- ▼ : lâcher la pièce
+Le plateau se recalcule automatiquement lors d'un redimensionnement ou d'un
+changement d'orientation. Les commandes tactiles s'activent sur les écrans
+tactiles, en paysage, ou dans les fenêtres étroites (≤ 700px).
 
 ## Contrôles clavier
 
