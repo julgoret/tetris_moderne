@@ -52,6 +52,27 @@ html, body {
   border: 2px solid rgba(255, 255, 255, 0.7);
   background: rgba(255, 255, 255, 0.15);
   touch-action: none;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Flèches de déplacement : rouge 50 % */
+.blockrain-touch-left,
+.blockrain-touch-right {
+  background: rgba(255, 0, 0, 0.5);
+  border-color: rgba(255, 0, 0, 0.8);
+}
+
+/* Rotations : bleu 50 % */
+.blockrain-touch-rotate-left,
+.blockrain-touch-rotate-right {
+  background: rgba(0, 102, 255, 0.5);
+  border-color: rgba(0, 102, 255, 0.8);
+}
+
+/* Descente : jaune 50 % */
+.blockrain-touch-drop {
+  background: rgba(255, 213, 0, 0.5);
+  border-color: rgba(255, 213, 0, 0.8);
 }
 
 /* Portrait (téléphone) : barre de boutons en bas du plateau */
