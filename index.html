@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tetris Moderne - Le Garage Moderne</title>
+  <meta name="description" content="Tetris Moderne, une libre adaptation de Blockrain - Le Garage Moderne, ateliers associatifs" />
+  <link rel="stylesheet" href="css/blockrain.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <main class="page">
+    <h1>Tetris Moderne</h1>
+
+    <div class="game" id="tetris-moderne"></div>
+
+    <p class="credit">Ce jeu est une libre adaptation de <a href="https://github.com/Aerolab/blockrain.js" target="_blank" rel="noopener">Blockrain</a></p>
+  </main>
+
+  <script src="js/jquery-1.11.1.min.js"></script>
+  <script src="js/blockrain.jquery.min.js"></script>
+  <script>
+    $('#tetris-moderne').blockrain({
+      speed: 20,
+      theme: 'custom',
+      playText: 'Allez, on y va!',
+      playButtonText: 'GO',
+      gameOverText: 'Game Over',
+      restartButtonText: 'Essaie encore',
+      scoreText: 'Score'
+    });
+  </script>
+
+</body>
+</html>
