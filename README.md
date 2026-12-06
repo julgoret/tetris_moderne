@@ -26,7 +26,20 @@ puis ouvrir http://localhost:8000/
 - `js/jquery-1.11.1.min.js` — dépendance jQuery
 - `assets/blocks/custom/` — images des blocs (thème `custom`)
 
-## Contrôles
+## Responsive & tactile
+
+Le plateau s'adapte à la taille de l'écran (téléphone, tablette, desktop) et se
+recalcule automatiquement lors d'un redimensionnement ou d'un changement
+d'orientation.
+
+Sur les écrans tactiles (ou les fenêtres étroites), des boutons de commande
+apparaissent en bas du plateau :
+
+- ◀ ▶ : déplacer la pièce
+- ⟲ ⟳ : tourner la pièce
+- ▼ : lâcher la pièce
+
+## Contrôles clavier
 
 - Flèches gauche/droite : déplacer la pièce
 - Flèche haut : tourner la pièce

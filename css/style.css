@@ -2,34 +2,116 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
-  padding: 2em 1em;
+  padding: 0;
   background: #040304;
   color: #ffffff;
   font-family: Arial, Helvetica, sans-serif;
   text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page {
+  padding: 1em 0.5em 2em;
 }
 
 .page h1 {
-  margin: 0 0 1em;
-  font-size: 2em;
+  margin: 0 0 0.8em;
+  font-size: 1.6em;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .game {
-  width: 250px;
-  height: 500px;
+  width: min(92vw, 340px);
+  aspect-ratio: 1 / 2;
   margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .credit {
-  margin-top: 2em;
+  margin-top: 1.5em;
   font-size: 0.85em;
   color: #999999;
 }
 
 .credit a {
   color: #cccccc;
+}
+
+/* Commandes tactiles : barre de boutons superposée en bas du plateau */
+.blockrain-touch {
+  width: 56px;
+  height: 56px;
+  line-height: 56px;
+  font-size: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.15);
+  touch-action: none;
+}
+
+.blockrain-touch-left {
+  left: 8px !important;
+  bottom: 8px !important;
+}
+.blockrain-touch-left::after {
+  content: "◀";
+}
+
+.blockrain-touch-right {
+  right: 8px !important;
+  bottom: 8px !important;
+}
+.blockrain-touch-right::after {
+  content: "▶";
+}
+
+.blockrain-touch-drop {
+  left: 50% !important;
+  margin-left: -28px !important;
+  bottom: 8px !important;
+}
+.blockrain-touch-drop::after {
+  content: "▼";
+}
+
+.blockrain-touch-rotate-left {
+  left: 8px !important;
+  bottom: 72px !important;
+}
+.blockrain-touch-rotate-left::after {
+  content: "⟲";
+}
+
+.blockrain-touch-rotate-right {
+  right: 8px !important;
+  bottom: 72px !important;
+}
+.blockrain-touch-rotate-right::after {
+  content: "⟳";
+}
+
+@media (max-width: 400px) {
+  .page h1 {
+    font-size: 1.3em;
+  }
+
+  .blockrain-touch {
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 20px;
+  }
+
+  .blockrain-touch-drop {
+    margin-left: -25px !important;
+  }
+
+  .blockrain-touch-rotate-left,
+  .blockrain-touch-rotate-right {
+    bottom: 64px !important;
+  }
 }
