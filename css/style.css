@@ -24,7 +24,8 @@ html, body {
 }
 
 .game {
-  width: min(92vw, 340px);
+  width: min(92vw, 340px, 38vh);
+  width: min(92vw, 340px, 38dvh);
   aspect-ratio: 1 / 2;
   margin: 0 auto;
   touch-action: none;
@@ -116,8 +117,8 @@ html, body {
 
   .game {
     width: auto;
-    height: min(82vh, 900px);
-    height: min(82dvh, 900px);
+    height: min(72vh, 900px);
+    height: min(72dvh, 900px);
   }
 
   .credit {
